@@ -879,7 +879,7 @@ export default function DownloadPage() {
                   ) : null}
                 </div>
               </>
-            ) : null}
+            )}
           </section>
         </div>
 
