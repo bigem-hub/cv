@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useMemo, useState } from 'react'
+import { createContext, createElement, useContext, useEffect, useMemo, useState } from 'react'
 
 /**
  * Minimal i18n helper for CVNepal.
@@ -101,6 +101,18 @@ const translations = {
 
     // General
     'lang.switch': 'Language',
+
+    // Hero mock
+    'hero.mockLabel': 'Your CV',
+    'hero.mockReady': 'Ready to apply',
+    'hero.mockDownload': 'PDF download',
+
+    // Bottom CTA
+    'bottomCta.title': 'Ready to make your CV?',
+    'bottomCta.subtitle': 'It takes just a few minutes. Start free, no sign-up needed.',
+
+    // Pricing note
+    'pricing.payNote': 'Pay securely with eSewa or Khalti',
   },
   ne: {
     // Nav
@@ -190,6 +202,18 @@ const translations = {
 
     // General
     'lang.switch': 'भाषा',
+
+    // Hero mock
+    'hero.mockLabel': 'तपाईंको CV',
+    'hero.mockReady': 'आवेदन दिन तयार',
+    'hero.mockDownload': 'PDF डाउनलोड',
+
+    // Bottom CTA
+    'bottomCta.title': 'आफ्नो CV बनाउन तयार हुनुहुन्छ?',
+    'bottomCta.subtitle': 'केही मिनेट मात्रै लाग्छ। निःशुल्क सुरु गर्नुहोस्, साइन-अप आवश्यक छैन।',
+
+    // Pricing note
+    'pricing.payNote': 'eSewa वा Khalti बाट सुरक्षित भुक्तानी',
   },
 }
 
@@ -228,7 +252,7 @@ export function LanguageProvider({ children }) {
     return { lang, setLang, t }
   }, [lang])
 
-  return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>
+  return createElement(LanguageContext.Provider, { value }, children)
 }
 
 export function useI18n() {
